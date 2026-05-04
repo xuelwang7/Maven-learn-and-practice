@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>fs-eng/fs-sec-renovate-config/renovate.json"
+  ],
+  "ignoreDeps": [
+    "fs-cicd/paas-cicd-workflows"
+  ],
+  "ignorePaths": [
+    ".github/workflows/**"
+  ]
+}

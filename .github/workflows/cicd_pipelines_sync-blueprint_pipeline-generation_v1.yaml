@@ -1,0 +1,16 @@
+#
+# © 2026 by Intellectual Reserve, Inc. All rights reserved.
+#
+
+name: 'CI/CD sync-blueprint'
+'on':
+  - 'workflow_dispatch'
+jobs:
+  pipelines_sync-blueprint_generate:
+    needs: []
+    secrets:
+      SPLUNK_TOKEN: '${{ secrets.SPLUNK_TOKEN }}'
+    uses: 'fs-cicd/paas-cicd-workflows/.github/workflows/pipelines_pipeline-generation_generate.yaml@v1'
+    with:
+      blueprint_component_name: 'sync-blueprint'
+      needs_blueprint_operations: '[]'
