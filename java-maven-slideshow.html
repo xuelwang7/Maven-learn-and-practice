@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java & Maven — Intern Orientation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/moon.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/monokai.css">
+  <style>
+    :root {
+      --accent:  #4fc3f7;
+      --green:   #81c784;
+      --warn:    #ffb74d;
+    }
+
+    /* ── Layout ── */
+    .reveal .slides section { text-align: left; }
+    .reveal h1, .reveal h2  { color: var(--accent); text-transform: none; }
+    .center-slide            { text-align: center !important; }
+
+    /* ── Callout boxes ── */
+    .box {
+      padding: 0.55em 1em;
+      border-radius: 5px;
+      margin-top: 1em;
+      font-size: 0.85em;
+    }
+    .box-info  { background: rgba(79,195,247,.12);  border-left: 4px solid var(--accent); }
+    .box-tip   { background: rgba(129,199,132,.12); border-left: 4px solid var(--green);  }
+    .box-warn  { background: rgba(255,183,77,.12);  border-left: 4px solid var(--warn);   }
+
+    /* ── Inline code ── */
+    .reveal :not(pre) > code {
+      background: rgba(255,255,255,.12);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    /* ── JVM architecture diagram ── */
+    .jvm-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 0 auto;
+      font-size: 0.6em;
+    }
+    .jvm-layer {
+      width: 100%;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .jvm-arrow { color: var(--accent); font-size: 0.95em; line-height: 1; }
+    .platform-row { display: flex; gap: 4px; width: 100%; }
+    .platform-box {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    /* ── Two-column layout ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5em;
+      align-items: start;
+      margin-top: 0.6em;
+    }
+    .two-col ul { margin-top: 0; }
+
+    /* ── Maven lifecycle (vertical, for right column) ── */
+    .lifecycle-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .phase {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 0.6em;
+      line-height: 1.2;
+      gap: 6px;
+    }
+    .phase.key-phase {
+      background: rgba(129,199,132,.15);
+      border-color: var(--green);
+    }
+    .phase .phase-icon { font-size: 1em; flex-shrink: 0; }
+    .phase-label { display: flex; flex-direction: column; }
+    .phase-label small { color: #aaa; font-size: 0.85em; }
+    .phase-arrow {
+      color: var(--accent);
+      font-size: 0.6em;
+      text-align: center;
+      line-height: 1;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ── 1. Welcome ── -->
+    <section class="center-slide" data-background-gradient="radial-gradient(ellipse at center, #1a2a4a 0%, #0d1b2a 100%)">
+      <p style="font-size:3.5em; margin:0;">👋</p>
+      <h1 style="font-size:2em; margin-top:0.2em;">Welcome, Interns!</h1>
+      <p style="font-size:1.1em; color: var(--green); margin-top:0.4em;">
+        Excited to meet you all — you're going to learn a <em>lot</em> at FamilySearch!
+      </p>
+      <p style="margin-top:2em; font-size:0.75em; color:#aaa;">Today: Java &amp; Maven</p>
+    </section>
+
+    <!-- ── 2. Agenda ── -->
+    <section>
+      <h2>Here we'll talk about...</h2>
+      <ul>
+        <li>☕ &nbsp;Java — a couple of notes about it</li>
+        <li>⚙️ &nbsp;The JVM — what it is &amp; why it matters</li>
+        <li>📦 &nbsp;Maven — build lifecycle &amp; commands</li>
+        <li>🔗 &nbsp;Dependencies, the POM, and Artifactory</li>
+      </ul>
+    </section>
+
+    <!-- ── 3. Java ── -->
+    <section>
+      <h2>Java</h2>
+      <div class="two-col">
+        <ul>
+          <li>Object-oriented — familiar if you know C#, Python, C++</li>
+          <li>Statically typed, compiled to bytecode</li>
+          <li>Don't stress if you don't know it — you'll pick it up quickly</li>
+        </ul>
+        <div class="box box-info">
+          <strong>Coming from C#?</strong> The two are very similar.<br><br>
+          <a href="https://sites.harding.edu/fmccown/java_csharp_comparison.html"
+             style="color:var(--accent);">Java vs. C# side-by-side comparison →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. JVM ── -->
+    <section>
+      <h2>The JVM</h2>
+      <div class="two-col">
+        <div>
+          <p style="font-size:0.8em; color:#aaa; margin-top:0;">Java Virtual Machine — one of the main reasons Java is used everywhere</p>
+          <ul style="font-size:0.9em;">
+            <li>Translates Java bytecode → instructions your hardware understands</li>
+            <li>Makes Java <strong>platform-independent</strong></li>
+            <li>Other languages do similar things; Java was one of the first to make it mainstream</li>
+          </ul>
+        </div>
+        <div class="jvm-diagram" style="margin-top:0;">
+          <div class="jvm-layer" style="background:#1a237e; border:2px solid var(--accent); color:#fff;">
+            ☕ &nbsp;Java source <code>.java</code>
+          </div>
+          <div class="jvm-arrow">↓ compiled to</div>
+          <div class="jvm-layer" style="background:#1a237e; border:2px solid var(--accent); color:#fff;">
+            📄 &nbsp;Bytecode <code>.class</code>
+          </div>
+          <div class="jvm-arrow">↓ interpreted by</div>
+          <div class="jvm-layer" style="background:#0d47a1; border:2px solid var(--green); color:#fff;">
+            ⚙️ &nbsp;JVM
+          </div>
+          <div class="jvm-arrow">↓ runs natively on</div>
+          <div class="platform-row">
+            <div class="platform-box" style="background:#1b5e20; border:2px solid var(--green); color:#fff;">🪟 Windows</div>
+            <div class="platform-box" style="background:#1b5e20; border:2px solid var(--green); color:#fff;">🍎 macOS</div>
+            <div class="platform-box" style="background:#1b5e20; border:2px solid var(--green); color:#fff;">🐧 Linux</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. JVM Memory ── -->
+    <section>
+      <h2>JVM — What You Need to Know</h2>
+      <ul>
+        <li>The JVM manages its own memory (heap, stack, metaspace…)</li>
+        <li>Every once in a while it runs garbage collection to clean up unused objects</li>
+        <li>Memory limit is <strong>configurable</strong>, and can run out</li>
+        <li>You don't need deep internals knowledge — but knowing it exists matters</li>
+      </ul>
+      <div class="box box-tip" style="margin-top:1.3em;">
+        If your app runs out of memory,
+        the JVM memory config is usually where to look.
+      </div>
+    </section>
+
+    <!-- ── 6. Maven Intro ── -->
+    <section>
+      <h2>Maven</h2>
+      <p style="font-size:0.8em; color:#aaa; margin-top:0;">Apache Maven — command-line build tool for Java projects</p>
+      <ul>
+        <li>Builds, tests, packages, and deploys your project</li>
+        <li>Manages all your project's dependencies</li>
+        <li>Similar to Gradle, if you've used that</li>
+      </ul>
+      <div class="box box-info" style="margin-top:1.2em;">
+        Docs: <a href="https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html"
+                  style="color:var(--accent);">Introduction to the Maven Lifecycle →</a>
+      </div>
+    </section>
+
+    <!-- ── 7. Maven Lifecycle ── -->
+    <section>
+      <h2>The Maven Lifecycle</h2>
+      <div class="two-col">
+        <div>
+          <p style="font-size:0.8em; color:#aaa; margin-top:0;">Running a phase also runs every phase before it</p>
+          <ul style="font-size:0.85em;">
+            <li>i.e. <code>mvn verify</code> runs validate through verify</li>
+            <li>Each phase builds on the last</li>
+          </ul>
+          <div class="box box-tip" style="margin-top:1em; font-size:0.8em;">
+            The highlighted phase (<span style="color:var(--green);">install</span>) is what you'll use most locally
+          </div>
+        </div>
+        <div class="lifecycle-vertical">
+          <div class="phase">
+            <span class="phase-icon">✅</span>
+            <div class="phase-label"><strong>validate</strong></div>
+          </div>
+          <div class="phase-arrow">↓</div>
+          <div class="phase">
+            <span class="phase-icon">🔨</span>
+            <div class="phase-label"><strong>compile</strong></div>
+          </div>
+          <div class="phase-arrow">↓</div>
+          <div class="phase">
+            <span class="phase-icon">🧪</span>
+            <div class="phase-label"><strong>test</strong></div>
+          </div>
+          <div class="phase-arrow">↓</div>
+          <div class="phase">
+            <span class="phase-icon">📦</span>
+            <div class="phase-label"><strong>package</strong><small>JAR / WAR</small></div>
+          </div>
+          <div class="phase-arrow">↓</div>
+          <div class="phase">
+            <span class="phase-icon">🔍</span>
+            <div class="phase-label"><strong>verify</strong></div>
+          </div>
+          <div class="phase-arrow">↓</div>
+          <div class="phase key-phase">
+            <span class="phase-icon">💾</span>
+            <div class="phase-label"><strong>install</strong><small>local repo</small></div>
+          </div>
+          <div class="phase-arrow">↓</div>
+          <div class="phase">
+            <span class="phase-icon">🚀</span>
+            <div class="phase-label"><strong>deploy</strong><small>remote repo</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 8. Maven Commands ── -->
+    <section>
+      <h2>Running Maven</h2>
+      <div class="two-col">
+        <ul>
+          <li>Run up to a phase:<br><code>mvn verify</code></li>
+          <li>Clean prior build output:<br><code>mvn clean</code></li>
+          <li>Combine them:<br><code>mvn clean verify</code></li>
+        </ul>
+        <div class="box box-tip">
+          <strong>💡 Your go-to command:</strong><br><br>
+          <code style="font-size:1.2em; color:var(--green);">mvn clean install</code><br><br>
+          Cleans, builds, runs unit tests, and installs to your local repo.
+          Easy to remember — does exactly what you need locally.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 9. Dependencies ── -->
+    <section>
+      <h2>Dependencies</h2>
+      <ul>
+        <li>Code libraries your project pulls in — logging, HTTP clients, utilities…</li>
+        <li>A real project can have <em>a lot</em> of them</li>
+        <li>Managing them by hand would be a nightmare</li>
+        <li>Maven downloads and versions them for you — you just declare what you need</li>
+      </ul>
+    </section>
+
+    <!-- ── 10. pom.xml ── -->
+    <section>
+      <h2>The POM File</h2>
+      <p style="font-size:0.8em; color:#aaa; margin-top:0;"><code>pom.xml</code> — Project Object Model, every Maven project has one</p>
+      <ul>
+        <li>Declares dependencies and their versions</li>
+        <li>Configures build behavior (plugins, profiles, etc.)</li>
+        <li>Projects can inherit from parent POMs — keeps config DRY</li>
+      </ul>
+      <pre style="margin-top:1em; font-size:0.55em;"><code class="xml">&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-core&lt;/artifactId&gt;
+  &lt;version&gt;6.1.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+    </section>
+
+    <!-- ── 11. Dependency Tree ── -->
+    <section>
+      <h2>Visualizing Dependencies</h2>
+      <ul>
+        <li>Dependencies have their <em>own</em> dependencies (transitive)</li>
+        <li>Can be hard to know what's actually in your project</li>
+      </ul>
+      <div class="box box-info" style="margin-top:1em;">
+        <code>mvn dependency:tree</code> — prints the full dependency graph
+      </div>
+      <pre style="margin-top:0.8em; font-size:0.52em;"><code>your-project
+├── spring-core:6.1.0
+│   ├── spring-jcl:6.1.0
+│   └── micrometer-commons:1.12.0
+└── jackson-databind:2.16.0
+    ├── jackson-core:2.16.0
+    └── jackson-annotations:2.16.0</code></pre>
+    </section>
+
+    <!-- ── 12. Security Concern ── -->
+    <section>
+      <h2>Wait — A Security Problem</h2>
+      <ul>
+        <li>By default, Maven pulls from <strong>Maven Central</strong> — a public repo on the internet</li>
+        <li>Not all packages there are safe; bad actors can publish malicious code
+          or compromise existing packages</li>
+        <li>We also have internal FamilySearch dependencies that shouldn't be public</li>
+      </ul>
+      <div class="box box-warn" style="margin-top:1.3em;">
+        ⚠️ &nbsp; So what can we do?
+      </div>
+    </section>
+
+    <!-- ── 13. Artifactory ── -->
+    <section>
+      <h2>Artifactory (JFrog)</h2>
+      <p style="font-size:0.8em; color:#aaa; margin-top:0;">Our controlled, internal dependency repository</p>
+      <ul>
+        <li>Only approved, vetted packages — no surprises from Maven Central</li>
+        <li>Also hosts private FamilySearch libraries</li>
+        <li>Your Maven config will point here instead of the public internet</li>
+      </ul>
+      <div class="box box-tip" style="margin-top:1.3em;">
+        In your onboardings with your teams, they'll have you walk through setup steps to configure your machine
+        to use Artifactory. Reach out to your mentor if this hasn't been done yet.
+      </div>
+    </section>
+
+    <!-- ── 14. Wrap-up ── -->
+    <section class="center-slide">
+      <h2>You're Ready to Build 🚀</h2>
+      <ul style="text-align:left; display:inline-block; margin-top:0.5em;">
+        <li>Java runs on the JVM — portable, managed memory</li>
+        <li>Maven drives your build through lifecycle phases</li>
+        <li>Declare dependencies in <code>pom.xml</code></li>
+        <li><code>mvn clean install</code> — your go-to command</li>
+        <li>Dependencies come from Artifactory, not Maven Central</li>
+      </ul>
+      <p style="margin-top:1.8em; color:var(--green); font-size:1.1em;">Questions?</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    hashOneBasedIndex: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    controls: true,
+    progress: true,
+    center: false,
+    // Fixed design canvas — Reveal.js scales this to fit any viewport
+    width: 1100,
+    height: 700,
+    minScale: 0.2,
+    maxScale: 2.0,
+    plugins: [RevealHighlight, RevealNotes],
+  });
+</script>
+</body>
+</html>

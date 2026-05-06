@@ -36,7 +36,7 @@
   </scm>
 
   <properties>
-    <java.version>25</java.version>
+    <java.version>21</java.version>
 
     <!-- FamilySearch dependency versions -->
 
@@ -47,7 +47,7 @@
     <exec-maven-plugin.version>3.6.2</exec-maven-plugin.version>
     <error_prone_core.version>2.49.0</error_prone_core.version>
     <nullaway.version>0.13.4</nullaway.version>
-    <enunciate.version>2.19.0</enunciate.version>
+    <enunciate.version>2.17.1</enunciate.version>
 
   </properties>
 
@@ -93,6 +93,7 @@
               <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED</arg>
               <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED</arg>
               <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED</arg>
+              <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
             </compilerArgs>
             <annotationProcessorPaths>
               <path>
